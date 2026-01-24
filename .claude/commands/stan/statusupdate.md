@@ -1,23 +1,23 @@
 # /stan statusupdate
 
-Zeige aktuellen STAN-Status und erlaube manuelle Änderungen.
+Show current STAN status and allow manual changes.
 
-## Anweisungen
+## Instructions
 
-1. Prüfe ob `stan.md` existiert
-   - Falls nein: Hinweis auf `/stan init`
+1. Check if `stan.md` exists
+   - If no: Point to `/stan init`
 
-2. Zeige aktuellen Status:
+2. Show current status:
    ```
    STAN Status
    ===========
 
-   Projekt: {name}
+   Project: {name}
    Phase: {phase}
    Current Task: {task}
    Last Updated: {date}
 
-   Dokumente:
+   Documents:
    - PRD: {prd_status}
    - Plan: {plan_status}
 
@@ -31,22 +31,22 @@ Zeige aktuellen STAN-Status und erlaube manuelle Änderungen.
    - Last Test: {last_test_status}
    ```
 
-3. Frage nach gewünschter Aktion:
-   - `[1]` Phase manuell ändern
-   - `[2]` Current Task setzen
-   - `[3]` Pending Learnings anzeigen
-   - `[4]` Nichts ändern
+3. Ask for desired action:
+   - `[1]` Change phase manually
+   - `[2]` Set current task
+   - `[3]` Show pending learnings
+   - `[4]` No changes
 
-4. Bei Phase-Änderung:
-   - Zeige Widerworte wenn signifikant (z.B. CREATE → DEFINE)
-   - Bestätigung erforderlich
+4. On phase change:
+   - Show warnings if significant (e.g., CREATE → DEFINE)
+   - Confirmation required
    - Update stan.md
 
-5. Bei Task-Änderung:
-   - Liste verfügbare Tasks aus plan.md
-   - Update Current Task in stan.md
+5. On task change:
+   - List available tasks from plan.md
+   - Update current task in stan.md
 
-## Wichtig
+## Important
 
-- Status ist informativ UND interaktiv
-- Phase-Änderungen haben Konsequenzen - transparent kommunizieren
+- Status is informative AND interactive
+- Phase changes have consequences - communicate transparently

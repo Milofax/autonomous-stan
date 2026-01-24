@@ -1,50 +1,53 @@
 ---
 type: plan
 status: draft
+created: {{date}}
+updated: {{date}}
 criteria:
-  - task-clarity
-  - dependency-coverage
-  - acceptance-criteria-quality
+  - task-is-actionable
+  - task-dependencies-complete
+  - acceptance-criteria-clear
+  - task-fits-iteration
 ---
 
 # Implementation Plan: {{title}}
 
-## Übersicht
+## Overview
 
-Kurze Zusammenfassung des Plans.
+Brief summary of the plan.
 
 **PRD:** [docs/prd.md](prd.md)
-**Geschätzte Tasks:** {{task_count}}
+**Estimated Tasks:** {{task_count}}
 
 ## Tasks
 
 ### T-001: {{task_title}}
 
-**Beschreibung:** Was wird gemacht?
+**Description:** What will be done?
 
-**Dependencies:** Keine | T-XXX
+**Dependencies:** None | T-XXX
 
-**Dateien:**
+**Files:**
 - `path/to/file1`
 - `path/to/file2`
 
-**Akzeptanzkriterien:**
-- [ ] Kriterium 1
-- [ ] Kriterium 2
+**Acceptance Criteria:**
+- [ ] Criterion 1
+- [ ] Criterion 2
 
 ---
 
 ### T-002: {{task_title}}
 
-**Beschreibung:** Was wird gemacht?
+**Description:** What will be done?
 
 **Dependencies:** T-001
 
-**Dateien:**
+**Files:**
 - `path/to/file`
 
-**Akzeptanzkriterien:**
-- [ ] Kriterium 1
+**Acceptance Criteria:**
+- [ ] Criterion 1
 
 ---
 
@@ -56,13 +59,13 @@ T-001 ──> T-002 ──> T-003
               └──> T-004
 ```
 
-## Parallelisierung
+## Parallelization
 
-| Parallel möglich | Sequentiell |
-|-----------------|-------------|
-| T-001, T-002 | T-003 nach T-001 |
+| Can Run in Parallel | Sequential |
+|--------------------|------------|
+| T-001, T-002 | T-003 after T-001 |
 
-## Risiken
+## Risks
 
-- Risiko 1: Mitigation
-- Risiko 2: Mitigation
+- Risk 1: Mitigation
+- Risk 2: Mitigation

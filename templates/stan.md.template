@@ -1,39 +1,43 @@
 ---
 type: manifest
+status: draft
+created: {{date}}
+updated: {{date}}
 criteria: []
+# max_iterations: 10  # Optional: Override default (10). Used in CREATE phase.
 ---
 
 # {{project_name}}
 
 ## Status
 
-| Feld | Wert |
-|------|------|
+| Field | Value |
+|-------|-------|
 | **Phase** | DEFINE |
 | **Current Task** | - |
 | **Last Updated** | {{date}} |
 
-## Projekt-Info
+## Project Info
 
-**Beschreibung:** {{description}}
+**Description:** {{description}}
 
-**Ziel:** {{goal}}
+**Goal:** {{goal}}
 
-## Phasen-Verlauf
+## Phase Progress
 
-| Phase | Status | Datum |
-|-------|--------|-------|
+| Phase | Status | Date |
+|-------|--------|------|
 | DEFINE | in_progress | {{date}} |
 | PLAN | pending | - |
 | CREATE | pending | - |
 
-## Dokumente
+## Documents
 
-| Dokument | Status | Pfad |
+| Document | Status | Path |
 |----------|--------|------|
 | PRD | pending | docs/prd.md |
 | Plan | pending | docs/plan.md |
 
-## Notizen
+## Notes
 
-<!-- Platz für Kontext, Entscheidungen, offene Fragen -->
+<!-- Space for context, decisions, open questions -->

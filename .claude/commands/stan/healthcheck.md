@@ -1,49 +1,49 @@
 # /stan healthcheck
 
-Prüfe Konsistenz des STAN-Projekts.
+Check consistency of the STAN project.
 
-## Anweisungen
+## Instructions
 
-1. Prüfe Projekt-Struktur:
-   - [ ] `stan.md` existiert
-   - [ ] `docs/` Verzeichnis existiert
-   - [ ] Templates verfügbar
+1. Check project structure:
+   - [ ] `stan.md` exists
+   - [ ] `docs/` directory exists
+   - [ ] Templates available
 
-2. Prüfe Dokument-Konsistenz:
-   - [ ] PRD hat gültiges Frontmatter
-   - [ ] PRD Criteria sind auflösbar
-   - [ ] Plan hat gültiges Frontmatter
-   - [ ] Plan Criteria sind auflösbar
+2. Check document consistency:
+   - [ ] PRD has valid frontmatter
+   - [ ] PRD criteria are resolvable
+   - [ ] Plan has valid frontmatter
+   - [ ] Plan criteria are resolvable
 
-3. Prüfe Template-Criteria Verknüpfung:
-   - Für jedes Template:
-     - Lies Frontmatter
-     - Prüfe ob alle Criteria in `criteria:` Liste existieren
-     - Melde fehlende Criteria
+3. Check template-criteria linking:
+   - For each template:
+     - Read frontmatter
+     - Check if all criteria in `criteria:` list exist
+     - Report missing criteria
 
-4. Prüfe offene Reviews:
-   - Pending Learnings?
-   - Tasks ohne Akzeptanzkriterien?
-   - PRD ohne Status?
+4. Check open reviews:
+   - Pending learnings?
+   - Tasks without acceptance criteria?
+   - PRD without status?
 
-5. Zeige Ergebnis:
+5. Show result:
    ```
    STAN Health Check
    =================
 
-   Struktur: ✓ OK / ✗ Problem
-   Dokumente: ✓ OK / ✗ Problem
+   Structure: ✓ OK / ✗ Problem
+   Documents: ✓ OK / ✗ Problem
    Templates: ✓ OK / ✗ Problem
-   Reviews: ✓ OK / ✗ {count} offen
+   Reviews: ✓ OK / ✗ {count} open
 
    Details:
    {problems}
 
-   Empfehlungen:
+   Recommendations:
    {recommendations}
    ```
 
-## Wichtig
+## Important
 
-- Healthcheck ist rein informativ, ändert nichts
-- Zeige konkrete Lösungsvorschläge für Probleme
+- Healthcheck is purely informational, changes nothing
+- Show concrete solution suggestions for problems

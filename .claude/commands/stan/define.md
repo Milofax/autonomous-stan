@@ -1,51 +1,51 @@
 # /stan define
 
-Starte oder setze die DEFINE Phase fort.
+Start or continue the DEFINE phase.
 
-## Anweisungen
+## Instructions
 
-1. Prüfe ob `stan.md` existiert
-   - Falls nein: Hinweis auf `/stan init`
-   - Falls ja: Weiter
+1. Check if `stan.md` exists
+   - If no: Point to `/stan init`
+   - If yes: Continue
 
-2. Prüfe aktuelle Phase in `stan.md`
-   - Falls bereits DEFINE: Fortsetzen
-   - Falls PLAN oder CREATE: **Widerworte geben!**
+2. Check current phase in `stan.md`
+   - If already DEFINE: Continue
+   - If PLAN or CREATE: **Push back!**
      ```
-     Aktuell in Phase: {phase}
+     Currently in phase: {phase}
 
-     Zurück zu DEFINE bedeutet:
-     - Fundamentale Änderung am Scope
-     - Bisherige Planung/Arbeit eventuell obsolet
+     Going back to DEFINE means:
+     - Fundamental change to scope
+     - Previous planning/work may become obsolete
 
-     Bist du sicher? (ja/nein)
+     Are you sure? (yes/no)
      ```
 
-3. Falls in DEFINE Phase:
-   - Prüfe ob PRD existiert (`docs/prd.md`)
-   - Falls nein: PRD interaktiv erstellen mit Template
-   - Falls ja: PRD-Status prüfen und ggf. weiterarbeiten
+3. If in DEFINE phase:
+   - Check if PRD exists (`docs/prd.md`)
+   - If no: Create PRD interactively with template
+   - If yes: Check PRD status and continue if needed
 
-4. PRD-Workflow:
-   - Erkenne Reife des User-Inputs:
-     - Vage Idee → Interview-Modus (Fragen stellen)
-     - Klares Konzept → PRD strukturieren
-     - Fertiges PRD → Validieren gegen Criteria
+4. PRD Workflow:
+   - Recognize maturity of user input:
+     - Vague idea → Interview mode (ask questions)
+     - Clear concept → Structure PRD
+     - Complete PRD → Validate against criteria
 
-5. Nach PRD-Erstellung:
-   - Führe Criteria-Checks durch (`prd.md` hat criteria in frontmatter)
-   - Zeige Ergebnis der Checks
-   - Bei alle required=true erfüllt: PRD auf `status: approved` setzen
+5. After PRD creation:
+   - Run criteria checks (`prd.md` has criteria in frontmatter)
+   - Show check results
+   - If all required=true are met: Set PRD to `status: approved`
 
-6. Bei approved PRD:
+6. When PRD is approved:
    ```
    PRD approved!
 
-   Nächster Schritt: /stan plan
+   Next step: /stan plan
    ```
 
-## Wichtig
+## Important
 
-- DEFINE ist interaktiv, nicht autonom
-- User-Input ist König - strukturieren, nicht erfinden
-- Bei Unklarheit: FRAGEN, nicht annehmen
+- DEFINE is interactive, not autonomous
+- User input is king - structure it, don't invent it
+- When unclear: ASK, don't assume

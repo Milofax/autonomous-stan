@@ -1,60 +1,89 @@
 # /stan plan
 
-Starte oder setze die PLAN Phase fort.
+Start or continue the PLAN phase.
 
-## Anweisungen
+## Instructions
 
-1. Prüfe Vorbedingungen:
-   - `stan.md` existiert?
+1. Check preconditions:
+   - `stan.md` exists?
    - PRD `status: approved`?
-   - Falls nein: Hinweis und STOP
+   - If no: Notify and STOP
 
-2. Prüfe aktuelle Phase:
-   - Falls DEFINE: Wechsel zu PLAN (normal)
-   - Falls PLAN: Fortsetzen
-   - Falls CREATE: **Widerworte geben!**
+2. Check current phase:
+   - If DEFINE: Switch to PLAN (normal)
+   - If PLAN: Continue
+   - If CREATE: **Push back!**
      ```
-     Aktuell in CREATE Phase!
+     Currently in CREATE phase!
 
-     Zurück zu PLAN bedeutet:
-     - Implementierung pausieren
-     - Eventuell neue Tasks definieren
+     Going back to PLAN means:
+     - Pausing implementation
+     - Potentially defining new tasks
 
-     Grund für Rückschritt?
+     Reason for going back?
      ```
 
-3. Falls in PLAN Phase:
-   - Prüfe ob Plan existiert (`docs/plan.md`)
-   - Falls nein: Plan aus PRD ableiten
-   - Falls ja: Plan-Status prüfen
+3. If in PLAN phase:
+   - Check if plan exists (`docs/plan.md`)
+   - If no: Derive plan from PRD
+   - If yes: Check plan status
 
-4. Plan-Erstellung:
-   - Lies PRD und identifiziere Tasks
-   - Erstelle Tasks mit:
+4. Plan creation:
+   - Read PRD and identify tasks
+   - **Apply Story Size Rule** (see below)
+   - Create tasks with:
      - ID (T-001, T-002, ...)
-     - Beschreibung
+     - Description (2-3 sentences max)
      - Dependencies
-     - Betroffene Dateien
-     - Akzeptanzkriterien
-   - Erstelle Dependency Graph
-   - Identifiziere parallelisierbare Tasks
+     - Affected files (max 5 per task)
+     - Acceptance criteria
+   - For UI tasks: Add "Verify in browser" to criteria
+   - Create dependency graph
+   - Identify parallelizable tasks
 
-5. Nach Plan-Erstellung:
-   - Führe Criteria-Checks durch
-   - Bei alle required=true erfüllt: Mindestens 1 Task auf `status: ready`
+5. After plan creation:
+   - Run criteria checks
+   - If all required=true are met: Set at least 1 task to `status: ready`
 
-6. Bei ready Tasks:
+6. When tasks are ready:
    ```
    Plan ready!
 
    Tasks: {count}
-   Parallelisierbar: {parallel_count}
+   Parallelizable: {parallel_count}
 
-   Nächster Schritt: /stan create
+   Next step: /stan create
    ```
 
-## Wichtig
+## Story Size Rule
 
-- Tasks sollten konkret und umsetzbar sein
-- Dependencies MÜSSEN vollständig sein
-- Parallelisierung nur wo SICHER möglich
+**Each task must be completable in ONE iteration (one context window).**
+
+### Right-sized tasks:
+- Add a database column and migration
+- Add a UI component to an existing page
+- Update a server action with new logic
+- Add a filter dropdown to a list
+
+### Too big (split these):
+- "Build the entire dashboard" → Split into: schema, queries, UI components, filters
+- "Add authentication" → Split into: schema, middleware, login UI, session handling
+- "Refactor the API" → Split into one task per endpoint
+
+**Rule of thumb:** If you cannot describe the change in 2-3 sentences, it is too big.
+
+### Task Ordering
+
+Tasks must be ordered by dependency:
+1. Schema/database changes (migrations)
+2. Server actions / backend logic
+3. UI components that use the backend
+4. Dashboard/summary views that aggregate data
+
+## Important
+
+- Tasks should be concrete and actionable
+- Dependencies MUST be complete
+- Each task must fit in one iteration
+- For UI tasks, include "Verify in browser" in criteria
+- Parallelization only where SAFE
