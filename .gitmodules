@@ -25,3 +25,6 @@
 [submodule "vendor/overstory"]
 	path = vendor/overstory
 	url = https://github.com/jayminwest/overstory.git
+[submodule "vendor/Auto-Claude"]
+	path = vendor/Auto-Claude
+	url = https://github.com/AndyMik90/Auto-Claude.git
